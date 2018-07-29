@@ -4,7 +4,7 @@
 
 1. [阿里巴巴开发手册1.4.0版](https://yq.aliyun.com/articles/69327)
 2. [SQL style guide](https://www.sqlstyle.guide/)
-3. [My personal SQL coding standards](https://www.xaprb.com/blog/2006/04/26/sql-coding-standards/)
+3. [SQL style guide misconceptions](https://www.simonholywell.com/post/2016/12/sql-style-guide-misconceptions/)
 4. [Is there a naming convention for MySQL?](https://stackoverflow.com/questions/7899200/is-there-a-naming-convention-for-mysql)
 5. [SQL Antipartterns](http://www.r-5.org/files/books/computers/languages/sql/style/Bill_Karwin-SQL_Antipatterns-EN.pdf)
 
