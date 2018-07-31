@@ -6,6 +6,7 @@
 
 + [阿里巴巴开发手册 1.4.0]() 
 + [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)
++ [Effective Java 2nd Edition](https://the-eye.eu/public/Books/IT%20Various/Effective%20Java%2C%202nd%20Edition.pdf)
 
 # 内容
 
@@ -123,12 +124,33 @@
 
 + 调用者和维护者立场不同最关心的不可能，也不应该一样：
   - 维护者最关心对外接口要甚于实现细节？
-  - 对外接口视图难道不应该是interface去集中表达吗？
-  - 调用者难道不该使用接口吗？
+  - 对外接口视图难道不应该是interface去集中表达？
+  - 调用者难道不该使用接口？
 + 等到最后service/DAO的accessor之论已经乱套的一塌糊涂了，这个上面已经罗列过了
 
 如果需要一个更有可操作性的指导，可以考虑在满足更具内在逻辑表达的情况下，可见性高的放前面，如果有public的因为其他public的method关联性更强的private挤到好几屏以后了，那应该考虑内聚性的问题，该拆类了
 
+### 五（6）关于Java泛型的协变问题
+
+原文：
+
+> 【强制】泛型通配符<? extends T>来接收返回的数据，此写法的泛型集合不能使用 add 方 法，而<? super T>不能使用 get 方法，作为接口调用赋值时易出错。 
+>  
+>  说明：扩展说一下 PECS(Producer Extends Consumer Super)原则：第一、频繁往外读取内 容的，适合用<? extends T>。第二、经常往里插入的，适合用<? super T>。 
+
+修改：
+
++ [推荐]遵从Effective Java 2nd Edition 的 Item 28: Use bounded wildcards to increase API flexibility，如果你能看懂它的话
+
+说明：
+
++ 能完全看懂原书这条的不一定要奉为天人，也可以肃然起敬了
++ 这里手册的问题是，本来就难懂的问题，经过手册这么一番不说人话，彻底凌乱了
++ extend的时候，add 不可以是因为只知道里面是T或T派生的类型，但是不知道具体是哪种类型，可能会引发在原始初始化类型被引用的其他场合是否合适；
++ super时候，get当然也是可以的，只是get出来的对象是不能给T型变量赋值的，而只能给他的超类，
++ 只是说这个有什么意义呢？编译器就可以帮助检查的
++ 按说Java泛型不支持协变，然后搞出一个有限通配符类型来指导实践，是为了实现更具灵活性的API，但是成了java 基本语法里面最难理解的规则之一，我个人的倾向最好的办法其实还是不考虑协变设计，甚至应当较少的考虑使用参数化类型来设计自己的API，除非真的知道自己在干什么；但这是一种设计退化的思路，偷偷的做还行，不能编为正式guideline去提倡的
++ 阿里手册写了这么一条，不知用意何在，实际上Effective Java 2nd Edition泛型这章Item 23、24、25都是比较好理解且值得贯彻的，从item 26开始看不懂不应该踩
 
 ## 手册内容的补充
 
