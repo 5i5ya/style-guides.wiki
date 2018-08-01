@@ -1,16 +1,17 @@
 # 概述
 
-以阿里巴巴开发手册1.4.0版本为蓝本，
+以阿里巴巴开发手册1.4.0版本为索引，结合广为流传的Google Java Style Guide，以及标杆经典著作 Effective Java，交叉参考形成此评述性文档
 
 # 参考
 
-+ [阿里巴巴开发手册 1.4.0]() 
++ [阿里巴巴开发手册 1.4.0](https://yq.aliyun.com/articles/69327) 
 + [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)
-+ [Effective Java 2nd Edition](https://the-eye.eu/public/Books/IT%20Various/Effective%20Java%2C%202nd%20Edition.pdf)
++ [Effective Java 2nd Edition](https://the-eye.eu/public/Books/IT%20Various/Effective%20Java%2C%202nd%20Edition.pdf) [中文](https://zhengyq.gitbooks.io/effective-java-2/content/)
++ [Effective Java 3rd Edition](https://rejoice.ctfile.com/fs/1475340-232166735) [中文](http://www.cnblogs.com/IcanFixIt/tag/Effective%20Java%20Third%20Edition/)（部分翻译）
 
 # 内容
 
-以阿里的开发手册1.4版（以下简称手册）中的编程规约和异常日志部分为蓝本及基础，并结合其他较为知名的guidelines及组织自身特点，形成一下文本
+以阿里的开发手册1.4版（以下简称手册）中的编程规约和异常日志部分为蓝本及基础，并结合其他较为知名的guidelines，形成一下文本
 
 如果遵循阿里开发手册中的意见（page 1-22），这里不再特别列出，以下，仅记录对手册的修改和补充部分
 
@@ -24,7 +25,7 @@
 
 说明：
 
-+ 按说这个规则应该是没有争议的，拎出来是内部讨论时候有提到下划线是可能会被用到的，所以这里需要进行补充说明
++ 按说这个规则应该是没有争议的，拎出来是内部讨论时候有提到下划线是会被用到的，所以这里需要进行补充说明
 + 美元符号实际上已经认为是内部类等系统内部使用了
 + 下划线有很大一部分是源于其他语言，比如python，在java中不适用
 + 有听过老程序员提到，有代码生成工具通过下划线来生成类似setter或getter这类的代码，java世界有如果有，现在也已经废弃了
@@ -44,7 +45,7 @@
 
 说明：
 
-+ 阿里这条比较拧巴，为什么TCP UDP就要按驼峰而这些例外不要？豁免权的来源完全搞不清楚，估计是其内部对现状的妥协，这么去落实，实际上是在违反一致性原则；如果真是遗留代码的问题，应当给一个对旧代码的整体例外约束比较好，这一点在Google的 C++ Style Guide中有明确的[章节](https://google.github.io/styleguide/cppguide.html#Existing_Non-conformant_Code)来说明，所以说java还是年轻？
+阿里这条比较拧巴，为什么TCP UDP就要按驼峰而这些例外不要？豁免权的来源完全搞不清楚，估计是其内部对现状的妥协，这么去落实，实际上是在违反一致性原则；如果真是遗留代码的问题，应当给一个对旧代码的整体例外约束比较好，这一点在Google的 C++ Style Guide中有明确的[章节](https://google.github.io/styleguide/cppguide.html#Existing_Non-conformant_Code)来说明，所以说java还是年轻？
 
 
 ### （四）14，split和空字符串的问题
@@ -68,7 +69,7 @@
 
 说明：
 
-+ 手册意图比较明确，但是说错了；实际上应该检查的是数组长度，也就是生产代码中防范这种非受控异常，手册说明部分本意是这个问题
++ 手册意图比较明确，但是说错了；实际上应该检查的是数组长度，也就是生产代码中如何防范这种非受控异常，手册说明部分本意是这个问题
 + 手册应当还有一个意图，就是它期望能取到最后那个空字符串，这时靠检查是没用，而应当对正则的匹配限定limit，补充部分强调的就是这部分
 + 另外不要对split加limit为-1做出限定，否则就会失去一个功能，split(regex)是两个参数split的一个特例，详见JDK的[Java doc](https://docs.oracle.com/javase/7/docs/api/java/lang/String.html#split(java.lang.String))
 
@@ -84,6 +85,7 @@
 
 说明：
 
++ 阿里的同学真的怕重载是个大家不懂的名词？
 + 推荐按顺序又没给出应该按什么顺序，参数的字母顺序？参数数量？和关联的16条一看大概明白他的意思了，这两条合在一起应该都是给一个通用准则的狗尾续貂
 
 ### （四）16，类内要素的顺序问题
@@ -100,14 +102,14 @@
 
 说明：
 
-这个问题也是容易引起争议的地方，考虑到手册仅仅是推荐，因此不对它这里缺少原则、涉及内容不全面、令人疑惑的说明做出修改描述，仅做一补充说明
+这个问题也是容易引起争议的地方，主要是具体的规则都非常难以操作；考虑到手册仅仅是推荐，因此不对它这里缺少原则、涉及内容不全面、令人疑惑的说明做出修改描述（手册很难修正了，只能重写这条规则）
 
 先细说一下手册的问题：
 
 + 只涉及了方法顺序，没涉及成员变量，那就更不用提静态初始化块儿的了
 + 可能是阿里得同学都不用包可见级别
-+ getter/setter的顺序解释很奇特，这里详细说下
-  + 这个世代需要在service或这DAO这两层类型写accessor这种方法的情况应该已经很少了，通常是基于注解并通过DI框架来完成功能
++ getter/setter的顺序解释很奇特，按说阿里这份guidelines是很注重工程实践的，比如拆装箱部分，就对effective java中的item做出了很有实践意义的加强，所以这里写成这样确实很难理解，这里详细说下
+  + 这个世代需要在service或这DAO这两层类型写accessor这种方法的情况应该已经很少了，通常是基于注解并通过DI框架来完成功能，如果是为了保持一种纯粹性，注解使用```@Resource```
   + 大量需要getter/setter方法的类通常也只有getter/setter（典型的贫血模型+事务脚本这种实现模式）
   + 大量需要getter/setter方法的类是值对象，贫血模型，通常现在应当鼓励使用类似Lombok或者AutoValue这类类库来减少撰写和维护时无谓的工作量，当然损失掉的是这部分类型源码和字节码一一对应这个Java特性
 
