@@ -79,7 +79,7 @@
 - 持久层框架的选择
   - 【强制】不要直接使用hibernate
   - 【强制】一个project中，只选用一种持久层框架
-  - 【建议】首选JPA、少用 HQL、次选Mybatis、尽量不用Spring JdbcTemplate、可以使用jooq等DSL风格框架，唯一需要遵从的就是上一条规则，一个project中只选用一种持久层框架
+  - 【建议】首选JPA、少用 HQL；次选Mybatis；尽量不用Spring JdbcTemplate；可以使用jooq等DSL风格框架；唯一必须要遵从的就是上一条规则，一个project中只选用一种持久层框架
 - 【强制】SQL语句中关键字使用大写
 
 ### MySQL
