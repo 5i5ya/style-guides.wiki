@@ -30,7 +30,7 @@
 + 要求整体架构使用前后端分离的方式实现
 + 后端使用微服务架构风格进行设计
   - 各服务选用Spring Boot来做项目基础框架
-    - 使用Spring Boot Initializer生成项目脚手架，保留maven wrapper到git仓库
+    - 使用 [Spring Boot Initializer](https://docs.spring.io/initializr/docs/current/reference/htmlsingle/#initializr-documentation) 生成项目脚手架，保留maven wrapper到git仓库
   - 使用 Spring Cloud Eureka 做注册中心
   - 和认证系统对接使用OAuth2协议
   - 服务对外认证由网关层统一处理
@@ -51,13 +51,13 @@
 
 ## Java 编码规范方面的要求
 
-+ java固定在版本8，目前不要使用9和10的任何特性
-+ Java服务开发时，需要的类库版本如果包含在Spring Boot 2.x.x.RELEASE中，则以其BOM为准，不要再另行声明版本号，这方面如有特殊需要，请文档注明
++ Java版本固定为8，目前不要使用9和10的任何特性
++ Java服务开发时，需要的类库版本如果包含在Spring Boot 2.x.x.RELEASE中，则以boot的 BOM 为准，不要再另行声明版本号，这方面如有特殊需要，请文档注明
 + 其他方面参考[Java编程风格指南文档](https://github.com/arrail/style-guides/wiki/java-guides)
 
 ## 组件版本
 
-+ Spring Boot 2.x.x.RELEASE，即确认大版本号，确定是Release版，项目使用Spring Cloud组件则使用Spring Initializer生成，依赖Spring Boot的BOM声明
++ Spring Boot 2.x.x.RELEASE，即确认大版本号是2，确定是Release版，项目使用Spring Cloud组件则使用Spring Boot Initializer生成，依赖Spring Boot的BOM声明
 + Redis 3.2.12
 + MySQL 5.7.x
 + Kafka 0.11.0.2
