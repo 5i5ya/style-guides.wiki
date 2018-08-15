@@ -25,7 +25,7 @@
 + 如有二方库管理需求，使用git submodule进行管理，即不以任何方式导入maven中心库没有的jar包
 + IDL式的组件，版本仓库中仅保留IDL源文件，代码生成依赖 maven
 
-## 后端架构层面的选型及规范要求
+## 后端架构
  
 + 要求整体架构使用前后端分离的方式实现
 + 后端使用微服务架构风格进行设计
@@ -42,14 +42,14 @@
   - 服务间调用可以使用Feign
   - 服务间如有异步调用使用消息中间件选用和kafka或RabbitMQ
 
-## 关系数据库方面的要求
+## 关系数据库
 
 - 每个服务的数据库都要支持多租户多机构数据共享存储：
   + 【强制】所有要按租户进行区分的数据表均增加tenant_id字段或有关系表记录与tenant_id关系且tenant_id不能为空
   + 【强制】和机构有关的，需增加 organization_id 字段或有关系表记录与organization_id关系且不能为空
 + 其他问题参考[数据库风格指南文档](https://github.com/arrail/style-guides/wiki/sql-style-guides)
 
-## Java 编码规范方面的要求
+## Java 编码
 
 + Java版本固定为8，目前不要使用9和10的任何特性
 + Java服务开发时，需要的类库版本如果包含在Spring Boot 2.x.x.RELEASE中，则以boot的 BOM 为准，不要再另行声明版本号，这方面如有特殊需要，请文档注明
