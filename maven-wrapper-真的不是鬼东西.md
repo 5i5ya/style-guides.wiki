@@ -1,0 +1,3 @@
+严格地说起来，这东西确实比较小众，spring boot initializer把它吸纳进来，确实如其自称很opinionated
+
+在我看来它除了统一maven版本，简化开发构建环境准备之外，更主要的是...它简化了初入java山门同学的工作
