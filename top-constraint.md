@@ -27,7 +27,7 @@
     * 不重复造轮子，是否有三方库（maven中心库中有）可以满足需要
     * 当有这样的需求产生时，首先考虑是否设计内聚性出现了问题
     * 多个服务序列化通信时的value对象，可以考虑冗余声明，同时使用lombok等方式减少不必要的代码量
-  - _git submodule管理二方库的参考 to be continue_ 
+  - [_git submodule管理二方库的参考 to be continue_]() 
 + IDL式的组件，版本仓库中仅保留IDL源文件，代码生成依赖 maven
 
 ## 后端架构
