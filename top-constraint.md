@@ -35,12 +35,13 @@
   - 和认证系统对接使用OAuth2协议
   - 服务对外认证由网关层统一处理
 + 根据业务关联性纵向拆分服务，对于服务及服务间关系的有如下设计层面的指导性原则：
-  - 每个服务按需来选用自己的持久化存储基础设施，基础设施选型可包含不限于以下选型：MySQL，MongoDB，Neo4j等，但同一类型的存储不要选择多个，比如关系型数据库，不要同时使用MySQL和PostgreSQL
+  - 每个服务按需来选用自己的持久化存储基础设施，基础设施选型可包含不限于以下选型：MySQL，MongoDB，Neo4j等，但同一类型的存储不要选择多个，比如关系型数据库，不要同一个工程中同时使用MySQL和PostgreSQL
   - 每个服务按项目初始的开发人员最大产能习惯或倾向性来选择持久层框架，但不要在一个项目中使用多个持久层框架
   - 必须做到仅通过api调用来访问其他服务管理的私有数据
   - 可以为提高效率在不同的服务中做数据冗余设计（持久的，或缓存的），但禁止直接访问其他服务的私有持久化存储地址（不共享存储）
-  - 服务间调用可以使用Feign
+  - ~服务间调用可以使用Feign~
   - 服务间如有异步调用使用消息中间件选用和kafka或RabbitMQ
+    - kafka和RabbitMQ的选用原则，OLTP相关推荐是RabbitMQ，OLAP场景选择kafka
 
 ## 关系数据库
 
@@ -57,8 +58,10 @@
 
 ## 组件版本
 
-+ Spring Boot 2.x.x.RELEASE，即确认大版本号是2，确定是Release版，项目使用Spring Cloud组件则使用Spring Boot Initializer生成，依赖Spring Boot的BOM声明
++ Spring Boot 2.x.x.RELEASE
+  - 即确认大版本号是2，确定是Release版，项目使用Spring Cloud组件则使用Spring Boot Initializer生成（后续增量添加时如果不确定，可以用Spring Boot的Initializer来辅助处理pom dependency变化），依赖Spring Boot的BOM声明
 + Redis 3.2.12
 + MySQL 5.7.x
 + Kafka 0.11.0.2
 + RabbitMQ 3.7.6
+
