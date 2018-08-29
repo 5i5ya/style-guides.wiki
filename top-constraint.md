@@ -1,18 +1,39 @@
 # 顶层约束
 
-## <a id="inter">Open API 方面</a>
+## <a id="inter">接口</a>
 
-+ 所有的对外的接口均使用HTTP协议，body规格为json，推荐参考RESTful风格进行设计
-  - http body payload 内容和 http protocal 规范适用的范围，均由具体业务接口（集）来完成定义
-  - 但建议基于[RMM的价值](https://martinfowler.com/articles/richardsonMaturityModel.html#TheMeaningOfTheLevels)来进行深入的设计思考，使接口规则和通用设计目标（解耦、简约、表达力）趋于一致
-    1. 不要低于level 1，即系统要具备基本的分治设计能力
-    2. 尽量达到level 2，使用标准的谓词和状态码（field）来移除不必要的HTTP协议基础上的扩展设计，包括且不限于幂等约束、被充分认可的系统状态定义等等，简单的来说就是不重复发明轮子，减少冗余设计
-    3. 适度引入level 3，运用超媒体的能力使得API具备更强的自文档描述和服务可被发现的能力
-  - 基于RMM level 2+ 进行设计的[样例](https://www.eolinker.com/#/share/index?shareCode=aynwcM)
++ 对http response body的约定
+  - 不包含任何自定义状态码
+  - http 状态码200时，返回json内容格式有两种
+    * 单个记录```{"content":{"name":"Taylor Swift"}}```
+    * 集合内容
+      ```
+      {"content":{"resultList":[{"name":"Taylor Swift"},{"name":"Maroon 5"}],total:100,pageNum:1,pageSize:10}}
+      ```
+  - http 状态码4xx或5xx时，返回json内容格式
+    * 形如：```{"error":"this is a error message detail"}```
++ 分页请求参数为pageSize和pageNum，分别表示每页记录数和请求第几页，不传缺省为10和1
++ 需要传token的接口，token 值放置在Authorization 头部，形如以下dump 的HTTP请求头 Authorization 段
+  ```
+     GET /v1/resource HTTP/1.1
+     Host: server.example.com
+     Authorization: Bearer 1bf6d543d6cc95c25eb88d88c60b406d
+  ```
++ 必选参数
+  - 除了token，租户还真有一个，即租户别名，即所有请求都需要确定请求的哪一个租户，参数名为tenant
++ http 请求如果有 body ，则请求头部的 content-type 为 application/json
++ POST method 的 http 请求，除租户别名tenant外所有参数均需放置在body里面，租户别名放querystring，瑞尔租户别名arrail，形如
+  ```
+     POST /v1/users?tenant=arrail HTTP/1.1
+     Host: server.example.com
+     Authorization: Bearer 1bf6d543d6cc95c25eb88d88c60b406d
 
-### 多租户相关强调
+     {"name":"Taylor Swift"}
+  ```
 
-+ 【强制】每一个涉及特定租户功能的web接口都要验证必选参数tenant_alias，指明是操作的哪一个租户，根据接口功能确定是否强制要求给出机构标识
+### 多租户相关内容的特别强调
+
++ 【强制】每一个涉及特定租户功能的web接口都会验证参数tenant，指明是操作的哪一个租户，根据接口功能确定是否强制要求给出机构标识
 
 ## SCM
 
