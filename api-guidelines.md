@@ -2,6 +2,14 @@
 
 考虑到组织级对RESTful风格整体接受度较低，应该会**实际实施**介于1到2之间的[成熟度模型](https://martinfowler.com/articles/richardsonMaturityModel.html)
 
++ 所有的对外的接口均使用HTTP协议，body规格为json，推荐参考RESTful风格进行设计，推荐更多的使用HTTP自身的语义化能力（谓词、状态码、header段），而不是仅把HTTP当传输层协议
+  - http body payload 内容和 http protocol 规范适用的范围，均由具体业务接口（集）来完成定义
+  - 但建议基于[RMM的价值](https://martinfowler.com/articles/richardsonMaturityModel.html#TheMeaningOfTheLevels)来进行深入的设计思考，使接口规则和通用设计目标（解耦、简约、表达力）趋于一致：
+    1. 不要低于level 1，即系统要具备基本的分治设计能力
+    2. 尽量达到level 2，使用标准的谓词和（HTTP 响应首行中）状态码来移除不必要的HTTP协议基础上的扩展设计，包括且不限于幂等约束、RFC中定义的的谓词和状态变迁等等，简单的来说就是减少重复造轮子，减少冗余设计
+    3. 适度引入level 3，运用超媒体的能力使得API具备更强的自文档描述和服务被发现的能力
+  - 基于RMM level 2+ 进行设计的[样例](https://www.eolinker.com/#/share/index?shareCode=aynwcM)
+
 # 参考
 
 + [PayPal](https://github.com/paypal/api-standards/blob/master/api-style-guide.md)
