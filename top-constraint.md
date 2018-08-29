@@ -8,7 +8,14 @@
     * 单个记录```{"content":{"name":"Taylor Swift"}}```
     * 集合内容
       ```
-      {"content":{"resultList":[{"name":"Taylor Swift"},{"name":"Maroon 5"}],total:100,pageNum:1,pageSize:10}}
+      {
+        "content":{
+          "resultList":[{"name":"Taylor Swift"},{"name":"Maroon 5"}],
+          "total":100,
+          "pageNum":1,
+          "pageSize":10
+        }
+      }
       ```
   - http 状态码4xx或5xx时，返回json内容格式
     * 形如：```{"error":"this is a error message detail"}```
