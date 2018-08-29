@@ -26,10 +26,8 @@
      Host: server.example.com
      Authorization: Bearer 1bf6d543d6cc95c25eb88d88c60b406d
   ```
-+ 必选参数
-  - 除了token，租户还真有一个，即租户别名，即所有请求都需要确定请求的哪一个租户，参数名为tenant
 + http 请求如果有 body ，则请求头部的 content-type 为 application/json
-+ POST method 的 http 请求，除租户别名tenant外所有参数均需放置在body里面，租户别名放querystring，瑞尔租户别名arrail，形如
++ POST method 的 http 请求，目前除租户别名tenant外所有参数均放置在body里面，租户别名放query_string，例如：瑞尔租户别名arrail，形如
   ```
      POST /v1/users?tenant=arrail HTTP/1.1
      Host: server.example.com
@@ -37,6 +35,10 @@
 
      {"name":"Taylor Swift"}
   ```
++ 必选参数
+  - token
+  - 其他的，平台、租户后台、租户前台（业务）三个产品根据实际需要而定，比如
+    - 租户无论前台后台，都必须给出租户别名，即所有请求都需要确定请求的哪一个租户，参数名为tenant，这个参数gateway要识别，不能放入body当中，否则效率太低，需要通过query_string（或自定义头部，这里暂不采用）
 
 ### 多租户相关内容的特别强调
 
