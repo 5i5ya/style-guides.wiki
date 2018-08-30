@@ -13,7 +13,20 @@
     + REST 模型成熟度目标为level 2，即识别HTTP协议谓词
     + 鼓励level 3，但需自行约定 HATEOAS 建模细节，建议至少包括rel和href，其中ref[参考](https://tools.ietf.org/html/rfc5988#section-6.2.2)
   - 基于RMM level 2+ 进行设计的[样例](https://www.eolinker.com/#/share/index?shareCode=aynwcM)
-
++ 对于http response payload的约束
+  + JSON顶层为可能包含的字段有三个：content，links和error
+    - 根据返回码不同而不同
+    - 其中links如果接口设计的REST成熟度为level 3时存在
+  + 不在顶层约束中设计http之外的code，也不建议使用额外的码表来管理扩展状态，一般来说只有错误时可能有潜在需要，可根据业务情况在error中自行添加
+  + content为JSON的object，规格根据业务自定
+  + 如content中返回集合数据，必需要有分页（pagination）设计，下辖两个字段
+    - total，number（整型），表示不分页的集合总数
+    - payload，array，数据集合内容
++ pagination parameter约定
+  + 客户端请求参数为per_page和page，表示返回的结果集大小，以及按这个大小分页是第几页
+  + per_page和page均可以省略，省略时认为缺省值分别是10和1
+  + per_page超过服务端能处理的最大值时，按服务端最大值返回
+  + page值给出小于1则按1返回，给出的值大于指定per_page的最大页码值，则返回最后一页
 # 参考
 
 + [PayPal](https://github.com/paypal/api-standards/blob/master/api-style-guide.md)
