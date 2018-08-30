@@ -19,7 +19,7 @@
 + [PayPal](https://github.com/paypal/api-standards/blob/master/api-style-guide.md)
 + [Microsoft](https://github.com/Microsoft/api-guidelines/blob/vNext/Guidelines.md)
 + [M$ Azure](https://docs.microsoft.com/zh-cn/azure/architecture/best-practices/api-design)
-+ [RMM](https://martinfowler.com/articles/richardsonMaturityModel.html)，[译文](http://www.voidcn.com/article/p-wbefuzuy-pz.html)
++ [RMM](https://martinfowler.com/articles/richardsonMaturityModel.html)，[译文](http://www.voidcn.com/article/p-wbefuzuy-pz.html)，[另一个译文](http://poisoner1024.github.io/posts/richardson-maturity-model)
 
 # 样例
 
