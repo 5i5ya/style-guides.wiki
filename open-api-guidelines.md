@@ -1,6 +1,6 @@
 # 概述
 
-考虑到组织级对RESTful风格整体接受度较低，应该会**实际实施**介于1到2之间的[成熟度模型](https://martinfowler.com/articles/richardsonMaturityModel.html)
+考虑到组织级对RESTful风格整体接受度较低，应该会**实际实施**介于1到2之间的[成熟度模型](https://martinfowler.com/articles/richardsonMaturityModel.html)，目测观察URI名称最后以动宾短语居多，所以估计都很难按RMM分型...
 
 + 【必须】所有的对外的接口均使用HTTP协议，body规格为json（服务端至少支持识别content-type: application/json）
 + 【推荐】参考通常意义上的RESTful风格进行设计，即推荐更多的使用HTTP自身的[语义化](https://tools.ietf.org/html/rfc7231)能力（谓词、状态码、header段），而不是仅把HTTP当传输层协议
