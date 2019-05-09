@@ -2,7 +2,7 @@
 
 ## 下文中遇到的关于要求级别的术语定义
 
-+ 必须（MUST），不允许（MUST NOT），应当（SHOULD），不应当（SHOULD NOT），可以（MAY）所表达的含义参照[RFC 2919](https://tools.ietf.org/html/rfc2119) 定义
++ 必须（MUST），不允许（MUST NOT），应当（SHOULD），不应当（SHOULD NOT），可以（MAY）所表达的含义参照[RFC 2119](https://tools.ietf.org/html/rfc2119) 定义
 + 必须（MUST），不允许（MUST NOT），一定要严格遵守
 + 应当（SHOULD），不应当（SHOULD NOT），一定要严格遵守，除了文档指明的例外
 + 可以（MAY），可选项，且可以自行选用替代方案
@@ -28,7 +28,7 @@
   - http 状态码4xx或5xx时，**应当** 按以下json内容格式返回，除非调用方有特殊要求
     * 形如：```{"error":"this is a error message detail"}```
 + 分页请求参数为pageSize和pageNum，分别表示每页记录数和请求第几页，不传参则缺省为10和1
-+ 受限资源的实现，即承担OAuth2 Resource Server角色的接口，**应当** 按RFC 6750的要求支持 token 值放置在Authorization 头部的[方式](https://tools.ietf.org/html/rfc6750#section-2.1)，除非其实际资源提供服务能力隐藏具备统一鉴权识别功能的网关之后，则**可以** 不考虑此一点要求；形式上，参考如以下dump 的HTTP请求头 Authorization 段
++ 受限资源的实现，即承担OAuth2 Resource Server角色的接口，**应当** 按RFC 6750的要求支持 token 值放置在Authorization 头部的[方式](https://tools.ietf.org/html/rfc6750#section-2.1)，除非其实际资源提供服务能力隐藏具备统一鉴权识别功能的API Gateway之后，则资源服务自身**可以** 不考虑此一点要求，而转为对API Gateway的相关接口规格要求；形式上，参考如以下dump 的HTTP请求头 Authorization 段
   ```
      GET /v1/resource HTTP/1.1
      Host: server.example.com
@@ -66,16 +66,17 @@
 + 要求整体架构使用前后端分离的方式实现，后端工程如果包含静态资源，仅 **应当** 基于调试和监控目的
 + 后端 **应当** 使用微服务架构风格进行设计
   - 各服务选用Spring Boot来做项目基础框架
-    - **应当** 使用 [Spring Boot Initializer](https://docs.spring.io/initializr/docs/current/reference/htmlsingle/#initializr-documentation) 生成项目脚手架，**应当** 保留maven wrapper到git仓库，此条约束制定前（20190508）的工程豁免
-  - **应当** 使用 DNS 基础设施通过名称依赖来管理服务间引用关系，此条约束制定前（20190508）的实现豁免，**可以** 继续使用 Spring Cloud Eureka 注册中心发布或获取服务依赖，但**应当** 逐步去掉对eureka的依赖，改为遵守本条约束
+    - **应当** 使用 [Spring Boot Initializer](https://docs.spring.io/initializr/docs/current/reference/htmlsingle/#initializr-documentation) 生成项目脚手架，除非工程构建者能正确的声明Spring Boot 脚手架配置文件中的每一个细节
+  - **应当** 保留maven/gradle wrapper文件到git仓库，除非工程骨架不是通过Spring Boot Initializer创建的，或没有使用wrapper
+  - **不应当** 再使用Spring Cloud Discovery暴露自身和依赖其他的服务，而**应当** 使用 DNS 基础设施通过名称依赖来管理服务间引用关系，除非要集成的第二/三方服务只能通过Spring Cloud Discovery暴露其服务能力
   - 和认证/授权系统对接 **必须** 遵循OAuth2协议的各类RFC
   - 面向客户端（web或app）的接口鉴权能力 **应当** 由网关层统一处理
 + **应当** 根据业务关联性纵向拆分服务，对于服务及服务间关系有如下设计层面的指导性原则：
   - 每个服务**应当** 按业务特征来选用自己的持久化存储基础设施，基础设施选型可包含不限于以下选型：MySQL（业务建模、资金账号），MongoDB（trace型信息存储），Neo4j（强社交类型的用户关联关系）等，但同一类型的存储只应该选用一个，比如关系型数据库，**不允许** 在同一个工程中同时使用MySQL和PostgreSQL，以此类推；也**不允许** 使用同一种数据库的多个实例
   - 每个可以服务按项目初始的开发人员最大产能习惯或倾向性来选择持久层框架，但**不应该** 在一个项目中使用多个持久层框架；因为选用Spring Boot
   - **必须** 做到仅通过api调用来访问其他服务管理的私有数据，在此原则基础之上：
-  - 可以为提高效率目的在不同的服务中做数据冗余设计（持久化的物化视图，或LRU的缓存等），但**不应当** 直接访问其他服务的私有持久化存储地址（不共享存储），特殊情况**必须** 要经过设计评审并在设计文档，源代码注释中标明，此条约束制定前（20190508）的实现豁免至20190901
-  - 服务间调用**应该** 使用Feign，注意服务名称部分也要利用 @FeignClient("${service.name:DEFAULT-NAME}") 作为spring注解的外化配置能力进行管理，同时如前所述，不依赖spring cloud eureka来做服务间依赖管理，此条约束制定前（20190508）的实现豁免至20190901
+  - 可以为提高效率目的在不同的服务中做数据冗余设计（持久化的物化视图，或LRU的缓存等），但**不应当** 直接访问其他服务的私有持久化存储地址（不共享存储），特殊情况**必须** 要经过设计评审并在设计文档，源代码注释中标明
+  - 服务间调用**应该** 使用Feign，注意服务名称部分也要利用 @FeignClient("${service.name:DEFAULT-NAME}") 作为spring注解的外化配置能力进行管理，同时如前所述，不依赖spring cloud eureka来做服务间依赖管理
   - 服务间如有异步调用使用消息中间件选用redis、kafka或RabbitMQ
     - 选用原则，OLTP相关小量数据**应当** 使用Redis List，大量数据**应当** RabbitMQ；OLAP场景**应当** 选择kafka
     - 不同选型**可以** 共存于一个服务当中
