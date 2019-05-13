@@ -13,9 +13,10 @@
 
 ## 下文中遇到的关于要求级别的术语定义
 
-+ 必须（MUST），不允许（MUST NOT），应当（SHOULD），不应当（SHOULD NOT），可以（MAY）所表达的含义参照[RFC 2119](https://tools.ietf.org/html/rfc2119) 定义
-+ 必须（MUST），不允许（MUST NOT），一定要严格遵守
-+ 应当（SHOULD），不应当（SHOULD NOT），一定要严格遵守，除了文档指明的例外
+必须（MUST），不允许（MUST NOT），应当（SHOULD），不应当（SHOULD NOT），可以（MAY）所表达的含义参照[RFC 2119](https://tools.ietf.org/html/rfc2119) 定义
+
++ 必须（MUST），不允许（MUST NOT），无条件严格遵守
++ 应当（SHOULD），不应当（SHOULD NOT），原则上要严格遵守，除了文档指明的例外
 + 可以（MAY），可选项，且可以自行选用替代方案
 
 ## <a id="inter">接口</a>
