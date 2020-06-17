@@ -75,10 +75,11 @@
 ## 架构
  
 + **应当** 使用前后端分离的方式实现，后端以API的形式向外输出能力；如果后端工程包含静态资源，仅 **应当** 基于调试和监控目的
-+ **应当** 使用微服务架构风格进行设计
-  - java类各服务**应当** 选用Spring Boot来做项目基础框架，并引入actuator依赖
++ 后端 **应当** 考虑使用微服务架构风格进行设计，但在业务职责边界无法清晰界定时，同时，没有明确的行政层面组织架构划分时，首先应当避免盲目拆分
+  - 系统部署目标环境为kubernetes，和服务治理相关的基础组件的选用，以Cloud Native相容性为准，CNCF目录中有列举者优先
+  - java 类各服务**应当** 选用Spring Boot来做项目基础框架，并引入actuator依赖
     - **可以** 使用 [Spring Boot Initializer](https://docs.spring.io/initializr/docs/current/reference/htmlsingle/#initializr-documentation) 生成项目脚手架
-  - **不应当** 再使用Spring Cloud Discovery暴露自身和依赖其他的服务，而**应当** 使用 DNS 基础设施来管理服务间依赖，除非要集成的第二/三方服务只能通过Spring Cloud Discovery暴露其服务能力
+  - **不应当** 再使用Spring Cloud Discovery暴露自身和依赖其他的服务，而**应当** 使用 DNS 基础设施来管理服务间依赖，除非要集成的第二/三方服务只能通过Spring Cloud Discovery暴露其服务能力，如遇此类情况，应当排定升级淘汰对应服务的计划
   - 和认证/授权系统对接 **必须** 遵循OAuth2协议的各类RFC
   - 面向客户端（web或app）的接口鉴权能力 **应当** 由网关层统一处理，除非实施架构中不存在可编程性网关
 + **应当** 根据业务关联性纵向拆分服务，对于服务及服务间关系有如下设计层面的指导性原则：
@@ -87,30 +88,40 @@
   - **应该** 做到仅通过api调用来访问其他服务管理的私有数据，在此原则基础之上：
   - **可以** 为提高效率目的在不同的服务中做数据冗余设计（持久化的物化视图，或LRU的缓存等），但**不应当** 直接访问其他服务的私有持久化存储地址（不共享存储），特殊情况**必须** 要经过设计评审并在设计文档，源代码注释中标明为“技术债务”
   - 服务间调用**应该** 使用Feign，注意服务名称部分也要利用 @FeignClient("${service.name:DEFAULT-NAME}") 作为spring注解的外化配置能力进行管理，同时如前所述，不依赖spring cloud eureka来做服务间依赖管理
-  - 服务间如有异步调用需要使用消息中间件，则选用redis、kafka或RabbitMQ
-    - 选用原则，OLTP相关小量数据**应当** 使用Redis List，大量数据**应当** RabbitMQ；OLAP场景**应当** 选择kafka
-    - 不同选型**可以** 共存于一个服务当中
+  - 服务间如有异步调用需要使用消息中间件，则选用redis、kafka 或 RabbitMQ
+    - 选用原则：
+      * OLTP相关小量数据**应当** 使用Redis List，
+      * 大量数据**应当** RabbitMQ（可考虑替换为阿里云上同类产品如RocketMQ）
+      * OLAP场景**应当** 选择kafka
+      * 注意所有选型生产环境均会租用阿里云实例
+    - 消息中间件不同选型**可以** 共存于一个微服务当中
 
 ## 关系数据库
 
 + 数据库设计 **必须** 支持多租户多机构数据共享存储，单租户的实现在这里属于多租户的一个运行时的特例——通过网络、路由的隔离，使得该数据库中只包含一个租户的数据
 + 所有要按租户进行区分的数据表**必须** 包含 tenant_id 字段或有关系表记录与tenant_id关系且tenant_id设计上**不允许** 为空
-+ 其他问题参考[数据库风格指南文档](https://github.com/arrail/style-guides/wiki/sql-style-guides)
++ 其他问题参考[数据库风格指南文档](https://github.com/5i5ya/style-guides/wiki/sql-style-guides)
 
 ## Java
 
-+ Java版本为8_u192，暂不使用JDK 11，鼓励测试JDK 11的兼容性（主要是第三方依赖库方面风险较大）
-+ Java服务开发时，需要的类库版本如果包含在Spring Boot 2.x.x.RELEASE中，则以boot的 BOM 为准，不要再另行声明版本号，这方面如有特殊需要，请文档注明
++ Java最低版本为8_u192，鼓励使用java 11 等LTS版本，或者随java 当前版本持续更新，非LTS版本，在End of Free Public Updates之后，要及时更新成更新版本
++ Java服务开发时，需要的类库版本如果包含在Spring Boot 中，则以boot的 BOM 为准，不要再另行声明版本号，这方面如有特殊需要，请文档注明
 + 其他方面参考[Java编程风格指南文档](https://github.com/arrail/style-guides/wiki/java-guides)
+
+## 静态资源管理
+
+此处静态资源，主要指图像、视频、音频、内容稳定的文章等会大量占用存储空间和访问带宽的资源
+
++ 新项目 **必须** 支持使用阿里云OSS，除非历史遗留项目中的解决方案，遗留方案**应当**尽快制定迁移改造计划
++ 资源的对外提供 **不允许** 通过主站的接口获取，CDN侧加密方案[参考](https://help.aliyun.com/document_detail/127783.html?spm=a2c4g.11186623.6.632.276f6a4byCbvAN)，敏感内容，必须进行其中的URL鉴权
 
 ## 组件版本
 
-+ Spring Boot 2.x.x.RELEASE
++ Spring Boot 2.x.x.RELEASE，选用项目启动时的最新版本，且 **应当** 持续保持更新，测试兼容性
   - 即**必须** 确认主版本号是2，**必须** 确认是Release版，项目使用Spring Cloud组件（除feign之外，目前不**应该** 使用任何Spring Cloud 组件）则依赖Spring Boot Initializer生成（后续增量添加时如果不确定，可以用Spring Boot的Initializer来辅助处理pom dependency变化）
-+ Redis 3.2.12
-+ MySQL 5.7.x
-+ Kafka 1.1.0
-+ RabbitMQ 3.7.6
-+ Elasticsearch 6.4.2
++ Redis 3+
++ MySQL 5.7+
++ Kafka 1.1.0+
++ Elasticsearch 7+（可以遵循Spring Boot的版本要求，例如Spring Boot 2.3，对应7.6）
 
 
