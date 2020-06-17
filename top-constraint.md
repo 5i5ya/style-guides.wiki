@@ -36,7 +36,7 @@
         }
       }
       ```
-  - http 状态码4xx或5xx时，**应当** 按以下json内容格式返回，除非调用方有特殊要求
+  - http 状态码4xx或5xx时，如有body返回，**应当** 按以下json内容格式进行组织，除非调用方有特殊要求
     * 形如：```{"error":"this is a error message detail"}```
 + 分页请求参数为pageSize和pageNum，分别表示每页记录数和请求第几页，不传参则缺省为10和1
 + 受限资源的实现，即承担OAuth2 Resource Server角色的接口，**应当** 按RFC 6750的要求支持 token 值放置在Authorization 头部的[方式](https://tools.ietf.org/html/rfc6750#section-2.1)，除非其实际资源提供服务能力隐藏在具备统一鉴权识别功能的API Gateway之后，则资源服务自身**可以** 不考虑此一点要求，而转为对API Gateway的相关接口规格要求；形式上，参考如以下dump 的HTTP请求头 Authorization 段
@@ -123,5 +123,3 @@
 + MySQL 5.7+
 + Kafka 1.1.0+
 + Elasticsearch 7+（可以遵循Spring Boot的版本要求，例如Spring Boot 2.3，对应7.6）
-
-
