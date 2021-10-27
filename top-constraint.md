@@ -77,14 +77,14 @@
 + **应当** 使用前后端分离的方式实现，后端以API的形式向外输出能力；如果后端工程包含静态资源，仅 **应当** 基于调试和监控目的
 + 后端 **应当** 考虑使用微服务架构风格进行设计，但在业务职责边界无法清晰界定时，同时，没有明确的行政层面组织架构划分时，首先应当避免盲目拆分
   - 系统部署目标环境为kubernetes，和服务治理相关的基础组件的选用，以Cloud Native相容性为准，CNCF目录中有列举者优先
-  - java 类各服务**应当** 选用Spring Boot来做项目基础框架，并引入actuator依赖
+  - java 类各服务**应当** 选用Spring Boot来做项目基础框架，并引入actuator依赖，打开必要的metrics采集配置
     - **可以** 使用 [Spring Boot Initializer](https://docs.spring.io/initializr/docs/current/reference/htmlsingle/#initializr-documentation) 生成项目脚手架
   - **不应当** 再使用Spring Cloud Discovery暴露自身和依赖其他的服务，而**应当** 使用 DNS 基础设施来管理服务间依赖，除非要集成的第二/三方服务只能通过Spring Cloud Discovery暴露其服务能力，如遇此类情况，应当排定升级淘汰对应服务的计划
-  - 和认证/授权系统对接 **必须** 遵循OAuth2协议的各类RFC
-  - 面向客户端（web或app）的接口鉴权能力 **应当** 由网关层统一处理，除非实施架构中不存在可编程性网关
+  - 和认证/授权系统对接 **应当** 考虑各类开放协议，包括且不限于SCIM、OAuth2等
+  - 面向客户端（web或app）的接口鉴权能力 **应当** 由网关层统一拦截执行，具体处理委托给有足够信息的子系统
 + **应当** 根据业务关联性纵向拆分服务，对于服务及服务间关系有如下设计层面的指导性原则：
   - 每个服务**应当** 按业务特征来选用自己的持久化存储基础设施，基础设施选型可包含不限于以下选型：MySQL或PostgreSQL（业务建模、资金账号），MongoDB（trace型信息存储），Neo4j（强社交类型的用户关联关系）等，但同一类型的基于同一技术目的的存储只应该选用一个，比如关系型数据库，**不允许** 在同一个工程中同时使用MySQL和PostgreSQL，以此类推；也**不应该** 在一个工程中存在同一类数据库的多个实例，除非经过足够的设计评审并在设计文档，源代码注释中标明为“技术债务”
-  - 每个服务**应当** 尊重项目初始的开发人员最大产能习惯或倾向性来选择持久层框架，但**不应该** 在一个项目中使用多个持久层框架
+  - 每个服务**应当** 尊重项目初始的开发人员最大产能习惯或倾向性来选择持久层框架，**可以** 根据需要在一个项目中使用多个可以互相兼容的持久层框架，如（JPA+jOOQ）
   - **应该** 做到仅通过api调用来访问其他服务管理的私有数据，在此原则基础之上：
   - **可以** 为提高效率目的在不同的服务中做数据冗余设计（持久化的物化视图，或LRU的缓存等），但**不应当** 直接访问其他服务的私有持久化存储地址（不共享存储），特殊情况**必须** 要经过设计评审并在设计文档，源代码注释中标明为“技术债务”
   - 服务间调用**应该** 使用Feign，注意服务名称部分也要利用 @FeignClient("${service.name:DEFAULT-NAME}") 作为spring注解的外化配置能力进行管理，同时如前所述，不依赖spring cloud eureka来做服务间依赖管理
@@ -104,7 +104,7 @@
 
 ## Java
 
-+ Java最低版本为8_u192，鼓励使用java 11 等LTS版本，或者随java 当前版本持续更新，非LTS版本，在End of Free Public Updates之后，要及时更新成更新版本
++ Java最低版本为8_u192，鼓励使用java 17 等LTS版本，或者随java 当前版本持续更新，非LTS版本，在End of Free Public Updates之后，要及时更新成更新版本
 + Java服务开发时，需要的类库版本如果包含在Spring Boot 中，则以boot的 BOM 为准，不要再另行声明版本号，这方面如有特殊需要，请文档注明
 + 其他方面参考[Java编程风格指南文档](https://github.com/arrail/style-guides/wiki/java-guides)
 
@@ -119,7 +119,7 @@
 
 + Spring Boot 2.x.x.RELEASE，选用项目启动时的最新版本，且 **应当** 持续保持更新，测试兼容性
   - 即**必须** 确认主版本号是2，**必须** 确认是Release版，项目使用Spring Cloud组件（除feign之外，目前不**应该** 使用任何Spring Cloud 组件）则依赖Spring Boot Initializer生成（后续增量添加时如果不确定，可以用Spring Boot的Initializer来辅助处理pom dependency变化）
-+ Redis 3+
-+ MySQL 5.7+
++ Redis 3+，建议随项目启动时的主线stable版本
++ MySQL 5.7+，建议8+以便能使用更丰富的函数等能力
 + Kafka 1.1.0+
 + Elasticsearch 7+（可以遵循Spring Boot的版本要求，例如Spring Boot 2.3，对应7.6）
